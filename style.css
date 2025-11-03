@@ -1,0 +1,178 @@
+/* RESET BÁSICO */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Garante que padding e border não alterem o tamanho total do elemento */
+}
+
+/* VARIÁVEIS CSS (PALETA DE CORES INSTITUCIONAL) */
+:root {
+    --cor-principal: #004a99;      /* Azul UnISCED */
+    --cor-secundaria: #ffcc00;    /* Amarelo/Dourado */
+    --cor-fundo-claro: #f4f4f9;
+    --cor-texto: #333;
+    --cor-acesso: #28a745;        /* Verde para 'Adicionar' */
+    --breakpoint-tablet: 768px;
+    --breakpoint-mobile: 480px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    background-color: var(--cor-fundo-claro);
+    color: var(--cor-texto);
+}
+
+a {
+    text-decoration: none;
+    color: var(--cor-principal);
+}
+
+/* ESTILIZAÇÃO GERAL DOS BOTÕES */
+button, .btn-adicionar {
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease; /* Transições suaves para feedback visual */
+}
+
+.btn-adicionar {
+    background-color: var(--cor-acesso);
+    color: white;
+}
+
+.btn-adicionar:hover {
+    background-color: #218838;
+}
+
+/* HEADER E NAVEGAÇÃO - USO DE FLEXBOX */
+header {
+    background-color: var(--cor-principal);
+    color: white;
+    padding: 15px 5%;
+    display: flex; /* Ativa o Flexbox */
+    justify-content: space-between; /* Espaço entre logo e nav */
+    align-items: center;
+}
+
+header .logo {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+nav ul {
+    list-style: none;
+    display: flex; /* Flexbox para os itens da lista (horizontal) */
+}
+
+nav ul li {
+    margin-left: 20px;
+}
+
+nav ul li a, #btn-lista-interesse {
+    color: white;
+    padding: 5px 10px;
+}
+
+nav ul li a.active {
+    border-bottom: 2px solid var(--cor-secundaria);
+}
+
+/* LAYOUT PRINCIPAL - USO DE CSS GRID (DESKTOP) */
+.catalogo-layout {
+    display: grid;
+    /* Define duas colunas: a principal (catálogo) com 3/4 da largura e a sidebar com 1/4 */
+    grid-template-columns: 3fr 1fr; 
+    gap: 30px;
+    padding: 30px 5%;
+    min-height: 80vh;
+}
+
+/* SIDEBAR (Lista de Interesse) */
+#lista-interesse-sidebar {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* LISTAGEM DOS CURSOS (Catálogo) - USO DE CSS GRID */
+.grid-cursos {
+    display: grid;
+    /* 3 colunas em desktop, para visualização de mais cartões */
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.curso-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    display: flex; /* Uso de Flexbox para organizar o conteúdo interno do cartão */
+    flex-direction: column;
+    justify-content: space-between; /* Empurra o botão 'Adicionar' para baixo */
+}
+
+.curso-card h3 {
+    color: var(--cor-principal);
+    margin-bottom: 10px;
+}
+
+.filtros-container {
+    display: flex; /* Flexbox para alinhar os campos de busca e ordenação */
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: white;
+    border-radius: 5px;
+}
+
+.filtros-container input, .filtros-container select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    flex-grow: 1; /* Permite que os campos cresçam e preencham o espaço */
+}
+
+/* RESPONSIVIDADE PARA TABLETS (Abaixo de 1024px ou 768px, dependendo da sua escolha) */
+@media (max-width: 1024px) {
+    /* Diminui a proporção da sidebar */
+    .catalogo-layout {
+        grid-template-columns: 2.5fr 1fr; 
+    }
+
+    /* Passa o catálogo para 2 colunas */
+    .grid-cursos {
+        grid-template-columns: repeat(2, 1fr); 
+    }
+}
+
+/* RESPONSIVIDADE PARA SMARTPHONES (Abaixo de 768px ou 480px) */
+@media (max-width: var(--breakpoint-tablet)) {
+    
+    /* 1. Altera o Layout Principal para empilhamento vertical */
+    .catalogo-layout {
+        /* Apenas uma coluna: o conteúdo principal ocupa toda a largura */
+        grid-template-columns: 1fr; 
+    }
+
+    /* 2. Move a Lista de Interesse para o topo ou baixo, ocupando 100% da largura */
+    #lista-interesse-sidebar {
+        /* Garante que a sidebar apareça no topo ou no fluxo natural */
+        order: -1; 
+        margin-bottom: 20px;
+    }
+
+    /* 3. Ajusta o Catálogo para uma única coluna */
+    .grid-cursos {
+        grid-template-columns: 1fr; /* Empilhamento vertical, conforme necessário para mobile */
+    }
+
+    /* 4. Adapta o container de Filtros para empilhar verticalmente (mais fácil de usar com o polegar) */
+    .filtros-container {
+        flex-direction: column;
+    }
+}
